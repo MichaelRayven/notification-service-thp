@@ -14,12 +14,12 @@ test:
     uv run pytest tests/ -v
 
 # Build and start all containers
-docker-up:
-    docker compose -f infra/docker/docker-compose.yml up --build -d
+infra-up:
+    docker compose -f infra/docker/docker-compose.local.yml up --build -d
 
 # Stop and remove containers
-docker-down:
-    docker compose -f infra/docker/docker-compose.yml down
+infra-down:
+    docker compose -f infra/docker/docker-compose.local.yml down
 
 # Install dependencies
 install:
