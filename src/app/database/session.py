@@ -3,7 +3,7 @@ from collections.abc import AsyncGenerator
 from sqlalchemy import exc
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from app.config import settings
+from src.app.config import settings
 
 
 async def get_session() -> AsyncGenerator[AsyncSession]:

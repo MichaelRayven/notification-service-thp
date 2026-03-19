@@ -1,7 +1,7 @@
 from fastapi import APIRouter, status
 
-from app.api.v1.routers.events import router as event_router
-from app.api.v1.routers.ws import router as ws_router
+from src.app.api.v1.routers.events import router as event_router
+from src.app.api.v1.routers.ws import router as ws_router
 
 router = APIRouter(prefix="/v1", tags=["v1"])
 

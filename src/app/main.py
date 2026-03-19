@@ -6,7 +6,7 @@ from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.api.v1.routes import router as api_router
+from src.app.api.v1.routes import router as api_router
 
 
 @asynccontextmanager

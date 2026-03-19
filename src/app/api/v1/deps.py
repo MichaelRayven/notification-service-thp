@@ -1,10 +1,10 @@
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.v1.manager import ConnectionManager, manager
-from app.api.v1.service import NotificationService
-from app.database.repository import JobStateRepository
-from app.database.session import get_session
+from src.app.api.v1.manager import ConnectionManager, manager
+from src.app.api.v1.service import NotificationService
+from src.app.database.repository import JobStateRepository
+from src.app.database.session import get_session
 
 
 def get_job_repository(
