@@ -1,8 +1,9 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
+from pydantic import ValidationError
 
-from app.api.schemas import JobStateOut
+from app.api.schemas import JobStateOut, SubscribeMessage
 from app.api.v1.deps import get_job_repository, get_ws_manager
 from app.api.v1.manager import ConnectionManager
 from app.database.repository import JobStateRepository
@@ -23,15 +24,17 @@ async def websocket_endpoint(
     ws_manager: ConnectionManager = Depends(get_ws_manager),
 ) -> None:
     await websocket.accept()
-    subscriptions: set[str] = set()
 
     try:
         while True:
-            # Client must send {"action": "subscribe", "job_id": "123"}
-            data = await websocket.receive_json()
+            try:
+                data = await websocket.receive_json()
+                message = SubscribeMessage.model_validate(data)
+            except ValidationError:
+                continue
 
-            if data.get("action") == "subscribe" and "job_id" in data:
-                job_id = data["job_id"]
+            if message.action == "subscribe":
+                job_id = message.job_id
 
                 # Fetch current DB state if available
                 job_state = await repo.get_by_id(job_id)
@@ -42,18 +45,19 @@ async def websocket_endpoint(
 
                     # If already finished, one shot push then close
                     if job_state.progress == 100:
-                        await websocket.close()
                         return
 
-                # Register subscription
-                subscriptions.add(job_id)
+                # Register subscription attached to this connection
                 await ws_manager.subscribe(job_id, websocket)
 
     except WebSocketDisconnect:
-        for job_id in subscriptions:
-            await ws_manager.unsubscribe(job_id, websocket)
+        pass  # Normal disconnect from client
     except Exception:
-        # Catch JSON decode errors or format issues
-        for job_id in subscriptions:
-            await ws_manager.unsubscribe(job_id, websocket)
-        await websocket.close()
+        pass  # Catch JSON decode errors or format issues to close gracefully
+    finally:
+        # Guarantee cleanup on exit of this handler
+        await ws_manager.unsubscribe_all(websocket)
+        try:
+            await websocket.close()
+        except Exception:
+            pass  # Ignore if it's already closed

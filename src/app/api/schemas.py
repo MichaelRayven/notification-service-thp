@@ -34,3 +34,10 @@ class JobStateOut(BaseModel):
     updated_at: datetime
 
     model_config = {"from_attributes": True}
+
+
+class SubscribeMessage(BaseModel):
+    action: str
+    job_id: str
+
+    model_config = {"from_attributes": True}

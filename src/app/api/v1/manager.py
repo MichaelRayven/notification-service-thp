@@ -23,6 +23,19 @@ class ConnectionManager:
                 if not self.active_connections[job_id]:
                     del self.active_connections[job_id]
 
+    async def unsubscribe_all(self, websocket: WebSocket) -> None:
+        """Remove a websocket connection from all subscriptions."""
+        async with self._lock:
+            empty_jobs = []
+            for job_id, connections in self.active_connections.items():
+                if websocket in connections:
+                    connections.discard(websocket)
+                    if not connections:
+                        empty_jobs.append(job_id)
+
+            for job_id in empty_jobs:
+                del self.active_connections[job_id]
+
     async def broadcast(self, job_id: str, state: JobStateOut) -> None:
         """Push the state payload to all clients subscribed to this job_id."""
         async with self._lock:
