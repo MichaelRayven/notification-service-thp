@@ -39,6 +39,27 @@ async def test_websocket_subscribe_existing_state(client: AsyncClient) -> None:
 
 
 @pytest.mark.anyio
+async def test_websocket_download_url_passed(client: AsyncClient) -> None:
+    payload = {
+        "type": "job.finished",
+        "product": "report",
+        "job_id": "fin-123",
+        "timestamp": "2026-03-19T10:00:00Z",
+        "payload": {"status": "success", "download_url": "http://example.com/file.csv"},
+    }
+    await client.post("/api/v1/events", json=payload)
+
+    async with aconnect_ws("/api/v1/ws", client=client) as websocket:
+        await websocket.send_json({"action": "subscribe", "job_id": "fin-123"})
+
+        # Should receive the immediate state
+        data = await websocket.receive_json()
+        assert data["job_id"] == "fin-123"
+        assert data["status"] == "success"
+        assert data["download_url"] == "http://example.com/file.csv"
+
+
+@pytest.mark.anyio
 async def test_websocket_closes_on_finished(client: AsyncClient) -> None:
     payload = {
         "type": "job.finished",
