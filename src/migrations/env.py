@@ -72,6 +72,7 @@ async def run_async_migrations() -> None:
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
+        url=config.get_main_option("sqlalchemy.url"),
     )
 
     async with connectable.connect() as connection:
@@ -82,8 +83,20 @@ async def run_async_migrations() -> None:
 
 def run_migrations_online() -> None:
     """Run migrations in 'online' mode."""
+    connectable = config.attributes.get("connection", None)
 
-    asyncio.run(run_async_migrations())
+    if connectable is not None:
+        do_run_migrations(connectable)
+    else:
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            loop = None
+
+        if loop and loop.is_running():
+            loop.create_task(run_async_migrations())
+        else:
+            asyncio.run(run_async_migrations())
 
 
 if context.is_offline_mode():

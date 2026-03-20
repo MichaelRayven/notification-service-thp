@@ -11,7 +11,7 @@ migrate:
 
 # Run tests
 test:
-    uv run pytest tests/ -v
+    uv run pytest -v
 
 # Build and start all containers
 infra-up:
