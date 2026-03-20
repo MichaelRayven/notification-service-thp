@@ -44,8 +44,8 @@ async def websocket_endpoint(
                     await websocket.send_text(state_out.model_dump_json())
 
                     # If already finished, one shot push then close
-                    if job_state.progress == 100:
-                        return
+                    if job_state.status == "success":
+                        break
 
                 # Register subscription attached to this connection
                 await ws_manager.subscribe(job_id, websocket)
