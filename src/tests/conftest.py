@@ -1,10 +1,11 @@
-from typing import TYPE_CHECKING
+from collections.abc import AsyncGenerator
 
 import pytest
 from alembic import command
 from alembic.config import Config
 from httpx import AsyncClient
 from httpx_ws.transport import ASGIWebSocketTransport
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import (
     AsyncConnection,
     AsyncEngine,
@@ -16,9 +17,7 @@ from sqlalchemy.ext.asyncio import (
 from app.database.session import get_session
 from app.main import app
 
-if TYPE_CHECKING:
-    from collections.abc import AsyncGenerator
-
+POSTGRES_DATABASE_URL = "postgresql+asyncpg://postgres:postgres@localhost:5432/postgres"
 TEST_DATABASE_URL = (
     "postgresql+asyncpg://postgres:postgres@localhost:5432/notifications_test"
 )
@@ -29,13 +28,29 @@ def anyio_backend() -> str:
     return "asyncio"
 
 
+@pytest.fixture(scope="session")
+async def test_engine() -> AsyncGenerator[AsyncEngine]:
+    pg_engine = create_async_engine(POSTGRES_DATABASE_URL, isolation_level="AUTOCOMMIT")
+
+    async with pg_engine.connect() as conn:
+        # Drop database if exists
+        await conn.execute(text("DROP DATABASE IF EXISTS notifications_test"))
+
+        # Create fresh test database
+        await conn.execute(text("CREATE DATABASE notifications_test"))
+
+    await pg_engine.dispose()
+
+    engine = create_async_engine(TEST_DATABASE_URL, echo=False)
+    yield engine
+    await engine.dispose()
+
+
 @pytest.fixture(scope="session", autouse=True)
-async def run_migrations():
+async def run_migrations(test_engine: AsyncEngine):
     """
     Run Alembic migrations using the same engine as the tests.
     """
-    engine = create_async_engine(TEST_DATABASE_URL)
-
     alembic_cfg = Config("alembic.ini")
 
     def __execute_upgrade(connection):
@@ -46,22 +61,15 @@ async def run_migrations():
         alembic_cfg.attributes["connection"] = connection
         command.downgrade(alembic_cfg, "base")
 
-    async with engine.begin() as conn:
+    async with test_engine.begin() as conn:
         await conn.run_sync(__execute_upgrade)
 
     yield
 
-    async with engine.begin() as conn:
+    async with test_engine.begin() as conn:
         await conn.run_sync(__execute_downgrade)
 
-    await engine.dispose()
-
-
-@pytest.fixture(scope="session")
-async def test_engine() -> AsyncGenerator[AsyncEngine]:
-    engine = create_async_engine(TEST_DATABASE_URL, echo=False)
-    yield engine
-    await engine.dispose()
+    await test_engine.dispose()
 
 
 @pytest.fixture(scope="session")
