@@ -11,8 +11,6 @@ class Settings(BaseSettings):
     database_url: str = (
         "postgresql+asyncpg://postgres:postgres@localhost:5432/notifications"
     )
-    host: str = "0.0.0.0"
-    port: int = 8000
 
 
 settings = Settings()

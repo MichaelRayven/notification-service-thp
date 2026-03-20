@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, status
 
-from src.app.api.schemas import EventIn
-from src.app.api.v1.deps import get_notification_service
-from src.app.api.v1.service import NotificationService
+from app.api.schemas import EventIn
+from app.api.v1.deps import get_notification_service
+from app.api.v1.service import NotificationService
 
 router = APIRouter(tags=["Events"])
 

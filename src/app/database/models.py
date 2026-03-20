@@ -15,6 +15,7 @@ class JobState(Base):
     product: Mapped[str] = mapped_column(nullable=False)
     status: Mapped[str] = mapped_column(nullable=False)
     progress: Mapped[int | None] = mapped_column()
+    download_url: Mapped[str | None] = mapped_column()
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=lambda: datetime.now(UTC),
