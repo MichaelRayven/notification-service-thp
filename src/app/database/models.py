@@ -14,7 +14,6 @@ class JobState(Base):
     product: Mapped[str] = mapped_column(nullable=False)
     status: Mapped[str] = mapped_column(nullable=False)
     progress: Mapped[int | None] = mapped_column()
-    event_type: Mapped[str] = mapped_column(nullable=False)
     updated_at: Mapped[datetime] = mapped_column(
         default=datetime.now(UTC),
         onupdate=datetime.now(UTC),

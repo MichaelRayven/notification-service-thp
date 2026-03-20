@@ -1,6 +1,5 @@
 from datetime import datetime
 from enum import StrEnum
-from typing import Any
 
 from pydantic import BaseModel
 
@@ -12,8 +11,10 @@ class EventType(StrEnum):
 
 
 class EventPayload(BaseModel):
-    status: str | None = None
+    status: str
     progress: int | None = None
+
+    # Allow extra fields
     model_config = {"extra": "allow"}
 
 
@@ -22,7 +23,7 @@ class EventIn(BaseModel):
     product: str
     job_id: str
     timestamp: datetime
-    payload: EventPayload | dict[str, Any]
+    payload: EventPayload
 
 
 class JobStateOut(BaseModel):
@@ -31,5 +32,12 @@ class JobStateOut(BaseModel):
     status: str
     progress: int | None
     updated_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class SubscribeMessage(BaseModel):
+    action: str
+    job_id: str
 
     model_config = {"from_attributes": True}
