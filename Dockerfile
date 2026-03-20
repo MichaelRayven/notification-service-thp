@@ -25,7 +25,6 @@ COPY --from=builder /app/.venv /app/.venv
 # Copy application and migration scripts
 COPY src /app/src
 COPY alembic.ini /app/
-COPY .env /app/
 
 ENV PATH="/app/.venv/bin:$PATH"
 ENV PYTHONPATH="/app/src"
