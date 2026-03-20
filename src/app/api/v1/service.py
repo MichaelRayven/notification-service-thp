@@ -18,11 +18,13 @@ class NotificationService:
                 product=event.product,
                 status=event.payload.status,
                 progress=event.payload.progress,
+                download_url=event.payload.download_url,
             )
             job_state = await self.repo.add(job_state)
         else:
             job_state.status = event.payload.status
             job_state.progress = event.payload.progress
+            job_state.download_url = event.payload.download_url
 
             job_state = await self.repo.update(job_state)
 

@@ -13,6 +13,7 @@ class EventType(StrEnum):
 class EventPayload(BaseModel):
     status: str
     progress: int | None = None
+    download_url: str | None = None
 
     # Allow extra fields
     model_config = {"extra": "allow"}
@@ -31,6 +32,7 @@ class JobStateOut(BaseModel):
     product: str
     status: str
     progress: int | None
+    download_url: str | None
     updated_at: datetime
 
     model_config = {"from_attributes": True}
