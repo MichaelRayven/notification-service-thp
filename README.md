@@ -16,7 +16,7 @@
 
 1. Поднимите базу данных:
    ```bash
-   uv run just docker-up
+   uv run just infra-up
    ```
 2. Установите зависимости:
    ```bash
@@ -40,11 +40,60 @@ docker compose -f infra/docker/docker-compose.yml up --build -d
 ---
 
 ## Тестирование
+
 Для валидации логики предусмотрены тесты (требуется поднятая БД postgres):
 ```bash
 uv run just test
 ```
 
-## Production Ready? (Планы на развитие)
+## Примеры запросов
+Отправка события начала задачи
+```bash
+curl -X POST http://localhost:8000/events \
+  -H "Content-Type: application/json" \
+  -d '{
+    "type": "job.started",
+    "product": "import",
+    "job_id": "123",
+    "timestamp": "2026-03-13T10:00:00Z",
+    "payload": {
+      "status": "started"
+    }
+  }'
+```
+
+Отправка события прогресса
+```bash
+curl -X POST http://localhost:8000/events \
+  -H "Content-Type: application/json" \
+  -d '{
+    "type": "job.progress",
+    "product": "import",
+    "job_id": "123",
+    "timestamp": "2026-03-13T10:01:00Z",
+    "payload": {
+      "progress": 42,
+      "status": "running"
+    }
+  }'
+```
+
+Отправка события завершения
+```bash
+curl -X POST http://localhost:8000/events \
+  -H "Content-Type: application/json" \
+  -d '{
+    "type": "job.finished",
+    "product": "export",
+    "job_id": "123",
+    "timestamp": "2026-03-13T10:05:00Z",
+    "payload": {
+      "status": "success",
+      "download_url": "https://example.com/file.csv"
+    }
+  }'
+```
+
+## Планы на развитие
 - **Redis Pub/Sub:** Текущая реализация хранит WebSocket-подключения в памяти (singleton `ConnectionManager`). Для масштабирования на несколько подов потребуется вынести state/broadcasting в Redis.
 - **Аутентификация:** Добавление JWT/Cookie для защиты эндпоинтов WebSocket и HTTP.
