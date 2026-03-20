@@ -1,5 +1,6 @@
 from datetime import UTC, datetime
 
+from sqlalchemy import DateTime
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -15,6 +16,7 @@ class JobState(Base):
     status: Mapped[str] = mapped_column(nullable=False)
     progress: Mapped[int | None] = mapped_column()
     updated_at: Mapped[datetime] = mapped_column(
-        default=datetime.now(UTC),
-        onupdate=datetime.now(UTC),
+        DateTime(timezone=True),
+        default=lambda: datetime.now(UTC),
+        onupdate=lambda: datetime.now(UTC),
     )
