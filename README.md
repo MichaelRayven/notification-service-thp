@@ -14,7 +14,7 @@
 
 ### Локальная разработка
 
-1. Поднимите только базу данных:
+1. Поднимите базу данных:
    ```bash
    just docker-up
    ```
@@ -30,6 +30,12 @@
    ```bash
    just dev
    ```
+
+### Развертка приложения
+
+```bash
+docker compose -f infra/docker/docker-compose.yml up --build -d
+```
 
 ---
 
