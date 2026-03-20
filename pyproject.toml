@@ -24,6 +24,8 @@ dev = [
     "httpx-ws>=0.8.2",
 ]
 
+pythonpath = ["src"]
+
 [tool.ruff]
 line-length = 88
 target-version = "py313"

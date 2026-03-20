@@ -501,6 +501,9 @@ dev = [
     { name = "rust-just" },
     { name = "ty" },
 ]
+pythonpath = [
+    { name = "src" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -523,6 +526,7 @@ dev = [
     { name = "rust-just", specifier = ">=1.47.1" },
     { name = "ty", specifier = ">=0.0.1a6" },
 ]
+pythonpath = [{ name = "src" }]
 
 [[package]]
 name = "packaging"
@@ -949,6 +953,12 @@ wheels = [
 asyncio = [
     { name = "greenlet" },
 ]
+
+[[package]]
+name = "src"
+version = "0.0.7"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/9a/2b/a6ccfc80af698319c54f00da05f6c798cf72291938893f8bd3f730c2daf9/src-0.0.7.zip", hash = "sha256:2a33bd2995800b2d3fc80efb94a300951413e02ede94691aef58bffbd69e5b0e", size = 6270, upload-time = "2014-07-17T09:54:00.266Z" }
 
 [[package]]
 name = "starlette"

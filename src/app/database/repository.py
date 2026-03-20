@@ -1,7 +1,7 @@
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.app.database.models import JobState
+from app.database.models import JobState
 
 
 class JobStateRepository:
