@@ -1,7 +1,7 @@
-from src.app.api.schemas import EventIn, JobStateOut
-from src.app.api.v1.manager import ConnectionManager
-from src.app.database.models import JobState
-from src.app.database.repository import JobStateRepository
+from app.api.schemas import EventIn, JobStateOut
+from app.api.v1.manager import ConnectionManager
+from app.database.models import JobState
+from app.database.repository import JobStateRepository
 
 
 class NotificationService:

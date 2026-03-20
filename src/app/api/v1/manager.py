@@ -3,7 +3,7 @@ from collections import defaultdict
 
 from fastapi import WebSocket
 
-from src.app.api.schemas import JobStateOut
+from app.api.schemas import JobStateOut
 
 
 class ConnectionManager:

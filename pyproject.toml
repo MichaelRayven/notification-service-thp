@@ -23,6 +23,8 @@ dev = [
     "rust-just>=1.47.1",
 ]
 
+pythonpath = ["src"]
+
 [tool.ruff]
 line-length = 88
 target-version = "py313"

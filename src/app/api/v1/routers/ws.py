@@ -3,10 +3,10 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
 from pydantic import ValidationError
 
-from src.app.api.schemas import JobStateOut, SubscribeMessage
-from src.app.api.v1.deps import get_job_repository, get_ws_manager
-from src.app.api.v1.manager import ConnectionManager
-from src.app.database.repository import JobStateRepository
+from app.api.schemas import JobStateOut, SubscribeMessage
+from app.api.v1.deps import get_job_repository, get_ws_manager
+from app.api.v1.manager import ConnectionManager
+from app.database.repository import JobStateRepository
 
 router = APIRouter(tags=["WebSocket"])
 
