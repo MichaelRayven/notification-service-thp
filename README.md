@@ -16,7 +16,7 @@
 
 1. Поднимите базу данных:
    ```bash
-   just docker-up
+   uv run just docker-up
    ```
 2. Установите зависимости:
    ```bash
@@ -28,7 +28,7 @@
    ```
 4. Запустите сервер локально:
    ```bash
-   just dev
+   uv run just dev
    ```
 
 ### Развертка приложения
@@ -42,7 +42,7 @@ docker compose -f infra/docker/docker-compose.yml up --build -d
 ## Тестирование
 Для валидации логики предусмотрены тесты (требуется поднятая БД postgres):
 ```bash
-just test
+uv run just test
 ```
 
 ## Production Ready? (Планы на развитие)
